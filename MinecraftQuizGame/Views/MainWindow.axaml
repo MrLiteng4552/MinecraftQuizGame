@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MinecraftQuizGame.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="MinecraftQuizGame.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Minecraft Quiz Game" Width="900" Height="650"
+        Background="#111111" WindowStartupLocation="CenterScreen">
+
+        <Grid RowDefinitions="Auto, *, Auto, Auto">
+ 
+    <Grid.Effect>
+        <BlurEffect Radius="{Binding VisualBlurRadius}" />
+    </Grid.Effect>
+
+        <StackPanel Grid.Row="0" Margin="20" HorizontalAlignment="Center">
+            <StackPanel.Effect>
+                <BlurEffect Radius="{Binding VisualBlurRadius}" />
+            </StackPanel.Effect>
+            
+            <TextBlock Text="{Binding CurrentQuestionText}" 
+                       FontSize="20" Foreground="White" TextWrapping="Wrap" 
+                       HorizontalAlignment="Center" TextAlignment="Center"
+                       FontFamily="Courier New" FontWeight="Bold" Margin="0,0,0,15"/>
+            
+            <Image Source="{Binding CurrentQuestionImage}" 
+                   MaxWidth="400" MaxHeight="220" Stretch="Uniform"
+                   IsVisible="{Binding HasImage}"/>
+        </StackPanel>
+
+      <UniformGrid Grid.Row="1" Rows="2" Columns="3" Margin="20,10">
+            <Button Command="{Binding AnswerCommand}" CommandParameter="0" Background="{Binding Answer0Color}" Margin="8" BorderBrush="#222222" BorderThickness="3" Foreground="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <TextBlock Text="{Binding Answer0Text}" TextWrapping="Wrap" TextAlignment="Center"/>
+            </Button>
+            <Button Command="{Binding AnswerCommand}" CommandParameter="1" Background="{Binding Answer1Color}" Margin="8" BorderBrush="#222222" BorderThickness="3" Foreground="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <TextBlock Text="{Binding Answer1Text}" TextWrapping="Wrap" TextAlignment="Center"/>
+            </Button>
+            <Button Command="{Binding AnswerCommand}" CommandParameter="2" Background="{Binding Answer2Color}" Margin="8" BorderBrush="#222222" BorderThickness="3" Foreground="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <TextBlock Text="{Binding Answer2Text}" TextWrapping="Wrap" TextAlignment="Center"/>
+            </Button>
+            <Button Command="{Binding AnswerCommand}" CommandParameter="3" Background="{Binding Answer3Color}" Margin="8" BorderBrush="#222222" BorderThickness="3" Foreground="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <TextBlock Text="{Binding Answer3Text}" TextWrapping="Wrap" TextAlignment="Center"/>
+            </Button>
+            <Button Command="{Binding AnswerCommand}" CommandParameter="4" Background="{Binding Answer4Color}" Margin="8" BorderBrush="#222222" BorderThickness="3" Foreground="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <TextBlock Text="{Binding Answer4Text}" TextWrapping="Wrap" TextAlignment="Center"/>
+            </Button>
+            <Button Command="{Binding AnswerCommand}" CommandParameter="5" Background="{Binding Answer5Color}" Margin="8" BorderBrush="#222222" BorderThickness="3" Foreground="White" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <TextBlock Text="{Binding Answer5Text}" TextWrapping="Wrap" TextAlignment="Center"/>
+            </Button>
+        </UniformGrid>
+
+        <StackPanel Grid.Row="2" Margin="20,0,20,20" HorizontalAlignment="Center">
+            <TextBlock Text="{Binding ExplanationText}" 
+                       Foreground="{Binding ExplanationColor}" 
+                       FontSize="15" FontWeight="Bold" TextWrapping="Wrap"
+                       TextAlignment="Center" HorizontalAlignment="Center" MaxWidth="700"
+                       IsVisible="{Binding IsExplanationVisible}" Margin="0,0,0,15"/>
+            
+            <Grid ColumnDefinitions="Auto, Auto">
+                <Button Grid.Column="0" Content="ПРОВЕРИТЬ" 
+                        Command="{Binding CheckQuestion4Command}"
+                        IsVisible="{Binding IsCheckButtonVisible}"
+                        Background="#55FF55" Foreground="Black" FontWeight="Bold" FontSize="16"
+                        Padding="30,12" Margin="10,0"/>
+                
+                <Button Grid.Column="1" Content="ДАЛЕЕ" 
+                        Command="{Binding NextQuestionCommand}"
+                        IsVisible="{Binding IsNextButtonVisible}"
+                        Background="#5555FF" Foreground="White" FontWeight="Bold" FontSize="16"
+                        Padding="30,12" Margin="10,0"/>
+            </Grid>
+        </StackPanel>
+        
+        <Grid Grid.Row="0" Grid.RowSpan="4" Background="#E6000000" IsVisible="{Binding IsFinalScreenVisible}">
+            <Border BorderBrush="#FFFF55" BorderThickness="4" Background="#222222" CornerRadius="5" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="50,40">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="ИГРА ОКОНЧЕНА" FontSize="32" Foreground="#FFFF55" HorizontalAlignment="Center" FontFamily="Courier New" FontWeight="Bold" Margin="0,0,0,25"/>
+                    <TextBlock Text="{Binding TotalErrorsText}" FontSize="20" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                    <Button Content="ИГРАТЬ СНОВА" Command="{Binding RestartGameCommand}" Background="#555555" Foreground="White" HorizontalAlignment="Center" Padding="25,12" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
